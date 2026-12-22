@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loophole Audit Intake — Work With Clayton</title>
-  <meta name="description" content="Start your $497 Loophole Audit: the 48-hour clock starts once payment is confirmed and your intake is in.">
+  <title>Project Intake | Work With Clayton Camera</title>
+  <meta name="description" content="Request a workflow audit, a software build sprint or ongoing work with Clayton Camera. Share your goals and get a scope review.">
   <link rel="canonical" href="https://workwithclayton.com/intake/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <!-- The second indexable page on the domain carried no structured data
@@ -17,7 +17,7 @@
       "@type": "WebPage",
       "@id": "https://workwithclayton.com/intake/#webpage",
       "url": "https://workwithclayton.com/intake/",
-      "name": "Loophole Audit Intake \u2014 Work With Clayton",
+      "name": "Project Intake | Work With Clayton Camera",
       "isPartOf": {
         "@id": "https://workwithclayton.com/#service"
       },
@@ -315,6 +315,7 @@
     .submit-status.is-error { color: #b91c1c; }
     .field-error { margin-top: 8px; font-size: 14px; color: #b91c1c; }
     [aria-invalid="true"] { border-color: #b91c1c; }
+    [hidden] { display: none !important; }
     .submit-fallback { margin-top: 16px; padding: 16px; border: 1px solid var(--field-border); border-radius: var(--radius-md); }
     .submit-fallback p { font-size: 15px; margin-bottom: 12px; }
     .submit-fallback a { color: var(--green-ink); text-decoration: underline; text-underline-offset: 2px; }
@@ -651,7 +652,7 @@
       <!-- 4: ACCESS -->
       <div class="form-section">
         <h2 class="form-section-title" id="h-access"><span class="num">4</span> Access willingness</h2>
-        <p class="help" style="margin-bottom: 12px;">For the audit I only need read-only access. Check what you're willing to share. Fewer just means the audit is less specific.</p>
+        <p class="help" style="margin-bottom: 12px;">Check any read-only access you could provide after we agree on scope. Don’t send passwords, customer records or patient information.</p>
         <div class="field">
           <div class="checkbox-group" role="group" aria-labelledby="h-access">
             <label><input type="checkbox" name="access" value="analytics"> Read-only GA / analytics</label>
@@ -766,7 +767,7 @@
       </div>
 
       <div class="submit-row">
-        <div class="submit-help">Your info goes only to Clayton. No tracking pixels, no third-party email lists, no automated drip campaigns.</div>
+        <div class="submit-help">I use your answers to review this request. Please leave out confidential records.</div>
         <button type="submit" class="btn btn-primary">Submit intake →</button>
       </div>
       <p id="submit-status" class="submit-status" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -854,25 +855,49 @@
       }
       industry.addEventListener('change', updateConditionals);
 
-      // Pre-fill from URL params
-      var params = new URLSearchParams(window.location.search);
-      var offer = params.get('offer'), topic = params.get('topic'), email = params.get('email');
-      var notes = document.querySelector('textarea[name="notes"]');
-      if (notes) {
-        var pre = '';
-        if (offer === 'sprint') pre = 'Came in via the Build Sprint card — interested in a sprint specifically.';
-        else if (offer === 'retainer') pre = 'Came in via the Retainer card — interested in monthly retainer.';
-        else if (topic === 'revshare') pre = 'Came in via the Revenue Share section — want to discuss rev-share structure.';
-        if (pre) notes.value = pre;
+      var url = new URL(location.href);
+      var email = url.searchParams.get('email');
+      if (url.searchParams.has('email')) {
+        url.searchParams.delete('email');
+        history.replaceState(history.state, '', url);
       }
-      if (email) {
-        var emailField = document.querySelector('input[name="email"]');
-        if (emailField) emailField.value = email;
+      try {
+        email = email || sessionStorage.getItem('wwcEmail');
+        sessionStorage.removeItem('wwcEmail');
+      } catch (_) {}
+      if (email) document.querySelector('input[name="email"]').value = email;
+
+      var offer = url.searchParams.get('offer');
+      var inquiry = offer === 'sprint' ? ['Build Sprint', '$2,500–$5,000 for one agreed workflow over five business days.'] :
+        offer === 'retainer' ? ['Operator Retainer', '$4,000, $6,500 or $10,000 per month depending on scope.'] :
+        url.searchParams.get('topic') === 'revshare' ? ['Revenue Share', 'Available by agreement after a sprint.'] : null;
+      if (inquiry) {
+        var name = inquiry[0];
+        document.getElementById('intake-form').dataset.inquiry = name;
+        document.title = name + ' Inquiry | Work With Clayton Camera';
+        document.querySelector('.intake-badge span').textContent = 'Project inquiry';
+        document.querySelector('.intake-header h1').textContent = name + ' inquiry';
+        document.querySelector('.intake-header .lead').textContent = inquiry[1] + ' Tell me what you want to build. I’ll review the scope within 24 hours.';
+        document.querySelector('.stepper').hidden = true;
+        document.getElementById('audit-clock').textContent = 'No payment is due when you inquire.';
+        document.querySelector('.consent-label span').textContent = 'I understand this is a request to discuss a project. I am not making a purchase.';
+        document.querySelector('#submit-fallback p:nth-child(2)').textContent = 'You can also send the summary below to clayton.camera@icloud.com about your ' + name + ' inquiry.';
+        document.querySelector('#success > p').textContent = 'Thanks for your ' + name + ' inquiry. I’ll review it and follow up within 24 hours.';
+        document.querySelector('#success .pay-methods').hidden = true;
+        document.querySelector('#success .pay-methods + p').textContent = 'To add context, email clayton.camera@icloud.com.';
+        document.querySelector('#success > p:last-child').hidden = true;
       }
+      // The fallback email contains the private intake. Allow its normal mailto
+      // navigation without passing its href to the document-wide click tracker.
+      window.addEventListener('click', function (event) {
+        if (event.target.closest && event.target.closest('#intake-email')) event.stopPropagation();
+      }, true);
     })();
 
     (function () {
       var form = document.getElementById('intake-form');
+      var inquiry = form.dataset && form.dataset.inquiry;
+      var label = inquiry ? inquiry + ' Inquiry' : 'Loophole Audit Intake';
       var submitButton = form.querySelector('button[type="submit"]');
       var status = document.getElementById('submit-status');
       var fallback = document.getElementById('submit-fallback');
@@ -939,7 +964,7 @@
         if (isSubmitting || isSubmitted) return;
         if (!validateFields()) return;
         var data = new FormData(form);
-        var lines = ['LOOPHOLE AUDIT INTAKE', '========================',
+        var lines = [label.toUpperCase(), '========================',
                      'Submitted: ' + new Date().toISOString(), ''];
         var checkboxGroups = {};
         data.forEach(function (value, key) {
@@ -963,7 +988,7 @@
         });
 
         var body = encodeURIComponent(lines.join('\n'));
-        var subj = encodeURIComponent('Loophole Audit Intake — ' + (fieldValue('company') || fieldValue('name') || 'New submission'));
+        var subj = encodeURIComponent(label + ' — ' + (fieldValue('company') || fieldValue('name') || 'New submission'));
         document.getElementById('intake-email').href = 'mailto:clayton.camera@icloud.com?subject=' + subj + '&body=' + body;
         document.getElementById('intake-summary').value = lines.join('\n');
 
@@ -990,7 +1015,7 @@
               email: fieldValue('email'),
               phone: fieldValue('phone') || 'n/a',
               current_website: fieldValue('website') || null,
-              notes: 'WWC AUDIT INTAKE\n' + lines.join('\n')
+              notes: (inquiry ? 'WWC PROJECT INQUIRY\n' : 'WWC AUDIT INTAKE\n') + lines.join('\n')
             })
           });
           if (!response.ok) throw new Error('Intake request was not accepted');
@@ -1002,11 +1027,11 @@
           success.focus({ preventScroll: true });
           window.scrollTo({ top: 0, behavior: 'smooth' });
           try {
-            if (window.lmx && window.lmx.track) window.lmx.track('wwc_intake_submit', { company: fieldValue('company') || '' });
+            if (window.lmx && window.lmx.track) window.lmx.track('wwc_intake_submit', { offer: inquiry || 'Audit' });
           } catch (err) { /* analytics is best-effort */ }
         } catch (err) {
           status.classList.add('is-error');
-          status.textContent = "We couldn't confirm receipt. Your answers are still here. Try again, or email your completed intake below. Please wait for confirmation before paying.";
+          status.textContent = "We couldn't confirm receipt. Your answers are still here. Try again, or email your completed intake below.";
           fallback.hidden = false;
         } finally {
           window.clearTimeout(timeout);
