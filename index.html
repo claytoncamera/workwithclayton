@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Work With Clayton — AI Systems That Find Hidden Revenue</title>
-  <meta name="description" content="Work with Clayton Camera to find revenue leaks and replace manual workflows with AI systems, starting with a $497 audit and a plan for a focused build sprint.">
-  <meta property="og:title" content="Work With Clayton — AI Systems That Find Hidden Revenue">
-  <meta property="og:description" content="Work with Clayton Camera to find revenue leaks and replace manual workflows with AI systems, starting with a $497 audit and a plan for a focused build sprint.">
+  <title>Work With Clayton Camera | Custom Software and AI Automation</title>
+  <meta name="description" content="Hire Clayton Camera for custom software, CRM integrations and AI automation. Workflow audits cost $497. Build sprints run $2,500–$5,000.">
+  <meta property="og:title" content="Work With Clayton Camera | Custom Software and AI Automation">
+  <meta property="og:description" content="Hire Clayton Camera for custom software, CRM integrations and AI automation. Workflow audits cost $497. Build sprints run $2,500–$5,000.">
   <meta property="og:url" content="https://workwithclayton.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Work With Clayton">
@@ -14,8 +14,8 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:image" content="https://workwithclayton.com/assets/clayton.jpg">
   <meta name="theme-color" content="#ffffff">
-  <meta name="twitter:title" content="Work With Clayton — AI Systems That Find Hidden Revenue">
-  <meta name="twitter:description" content="Work with Clayton Camera to find revenue leaks and replace manual workflows with AI systems, starting with a $497 audit and a plan for a focused build sprint.">
+  <meta name="twitter:title" content="Work With Clayton Camera | Custom Software and AI Automation">
+  <meta name="twitter:description" content="Hire Clayton Camera for custom software, CRM integrations and AI automation. Workflow audits cost $497. Build sprints run $2,500–$5,000.">
   <link rel="canonical" href="https://workwithclayton.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
@@ -45,7 +45,18 @@
         "@id": "https://workwithclayton.com/#service",
         "name": "Work With Clayton",
         "url": "https://workwithclayton.com/",
-        "description": "AI systems, agents, automations, dashboards, and full-stack software that find hidden revenue and replace manual work. Fixed-fee audit, build sprint, or operator retainer.",
+        "description": "Custom software, CRM integrations and AI automation by Clayton Camera.",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Work With Clayton services",
+          "itemListElement": [
+            { "@type": "Offer", "name": "Loophole Audit", "price": "497", "priceCurrency": "USD", "url": "https://workwithclayton.com/intake/" },
+            { "@type": "Offer", "name": "Build Sprint", "url": "https://workwithclayton.com/#sprint", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 2500, "maxPrice": 5000, "priceCurrency": "USD" } },
+            { "@type": "Offer", "name": "Operator Retainer", "url": "https://workwithclayton.com/#retainer", "priceSpecification": { "@type": "UnitPriceSpecification", "price": 4000, "priceCurrency": "USD", "unitText": "month" } },
+            { "@type": "Offer", "name": "Operator Retainer", "url": "https://workwithclayton.com/#retainer", "priceSpecification": { "@type": "UnitPriceSpecification", "price": 6500, "priceCurrency": "USD", "unitText": "month" } },
+            { "@type": "Offer", "name": "Operator Retainer", "url": "https://workwithclayton.com/#retainer", "priceSpecification": { "@type": "UnitPriceSpecification", "price": 10000, "priceCurrency": "USD", "unitText": "month" } }
+          ]
+        },
         "founder": { "@id": "https://claytoncamera.com/#person" },
         "provider": { "@id": "https://claytoncamera.com/#person" },
         "areaServed": "US",
@@ -61,7 +72,7 @@
         "@type": "WebPage",
         "@id": "https://workwithclayton.com/#webpage",
         "url": "https://workwithclayton.com/",
-        "name": "Work With Clayton — AI Systems That Find Hidden Revenue",
+        "name": "Work With Clayton Camera | Custom Software and AI Automation",
         "about": { "@id": "https://claytoncamera.com/#person" },
         "author": { "@id": "https://claytoncamera.com/#person" }
       },
@@ -554,6 +565,7 @@
       font-size: 19px; font-weight: 600; letter-spacing: -0.015em;
       line-height: 1.3; color: var(--text); margin-bottom: 20px;
     }
+    .offer-card { scroll-margin-top: 90px; }
     .offer-price {
       display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin-bottom: 8px;
     }
@@ -563,8 +575,9 @@
     }
     .offer-price .unit { font-size: 14px; color: var(--text-muted); font-weight: 500; }
     @media (max-width: 374px) { .offer-price .amount { font-size: 30px; } }
-    /* Narrow 3-up cards (961-1060px): a slightly smaller figure keeps "fixed" / "/ month" on the price line. */
-    @media (min-width: 961px) and (max-width: 1060px) { .offer-price .amount { font-size: 31px; } }
+    .offer-card[id] .offer-price .amount { font-size: clamp(22px, 2.52vw, 31px); }
+    @media (max-width:960px){.offer-card[id] .offer-price .amount{font-size:clamp(21px,6.6vw,31px)}}
+    .hero-cta-meta a, .gap-card a { color: var(--green-ink); text-decoration: underline; text-underline-offset: 3px; }
     .offer-timeline {
       font-size: 14px; color: var(--text-muted);
       padding-bottom: 20px; margin-bottom: 20px;
@@ -1010,10 +1023,10 @@
             <span class="dot"></span>
             <span>Open for focused client work</span>
           </div>
-          <h1>AI systems that find <span class="green">hidden revenue</span> and automate the work your team shouldn't be doing.</h1>
-          <p class="lead">Slow lead follow-up, disconnected tools and repeated manual work make growth harder than it needs to be. I review the workflow, identify the most useful fix, and build the software around it. Start with a 48-hour audit, then agree a focused build sprint.</p>
+          <h1>Custom software for the way <span class="green">your team works.</span></h1>
+          <p class="lead">I’m Clayton Camera. I build sales tools, CRM integrations and AI automations. Recent work includes Turflane, a mobile CRM for fiber sales teams, and a call management tool for a medical device team.</p>
 
-          <form class="hero-cta-pill" onsubmit="event.preventDefault(); var e=this.querySelector('input').value; window.location.href='intake/'+(e?'?email='+encodeURIComponent(e):'');">
+          <form class="hero-cta-pill" action="intake/" id="start-audit">
             <input type="email" placeholder="Your business email" aria-label="Your business email" autocomplete="email">
             <button type="submit" class="btn-pill">Start the $497 audit →</button>
           </form>
@@ -1021,7 +1034,7 @@
           <div class="hero-cta-meta">
             <span><span class="check" aria-hidden="true">✓</span> 48-hour delivery</span>
             <span><span class="check" aria-hidden="true">✓</span> Audit credit toward sprint</span>
-            <span><span class="check" aria-hidden="true">✓</span> No retainer lock-in</span>
+            <span><a href="#offers">See pricing</a> &nbsp;·&nbsp; <a href="#recent-builds">See recent builds</a></span>
           </div>
         </div>
 
@@ -1034,7 +1047,7 @@
                 <span class="scorecard-status"><span class="dot"></span>Example · 48 hrs</span>
               </div>
 
-              <div class="scorecard-headline">Example finding: a fix with a modeled opportunity of <span class="green">$84K/yr</span> in revenue.</div>
+              <div class="scorecard-headline">A callback was promised. <span class="green">Who owns it?</span></div>
 
               <div class="lens-list">
                 <div class="lens-row weak">
@@ -1065,15 +1078,15 @@
               </div>
 
               <div class="scorecard-finding">
-                <strong>Recommended Sprint:</strong> Cart-recovery + post-purchase upsell system. 5 business days. <strong>$2,500.</strong> Audit credit applies.
+                <strong>Sample sprint</strong> · Assign each callback to a rep, record a due date and show overdue calls to a supervisor.
               </div>
             </div>
 
             <!-- Annotation row below scorecard — the proof, not floating clutter -->
             <div class="scorecard-annotations">
               <div class="sc-annot">
-                <div class="sc-annot-val"><span class="green">$84K</span> / yr</div>
-                <div class="sc-annot-lbl">Illustrative estimate · not a client result</div>
+                <div class="sc-annot-val"><span class="green">$2,500</span></div>
+                <div class="sc-annot-lbl">Sample sprint quote</div>
               </div>
               <div class="sc-annot">
                 <div class="sc-annot-val"><span class="green">5 days</span></div>
@@ -1093,46 +1106,40 @@
   <!-- PROOF STRIP -->
   <div class="proof-strip">
     <div class="container">
-      <div class="proof-strip-label">Systems I've built and shipped</div>
+      <div class="proof-strip-label">Selected work and ventures</div>
       <ul class="proof-strip-items" role="list">
+        <li>Turflane</li>
         <li>Ascent Vision</li>
-        <li>Diogo Fitness</li>
-        <li>RAIDEN concept</li>
-        <li>OrbitRoute</li>
-        <li>PeptiDex</li>
         <li>KnockFiber</li>
-        <li>PNP</li>
-        <li>BTC Brain</li>
-        <li>Universal Analyst Engine</li>
-        <li>MMS Hub</li>
+        <li>OrbitRoute</li>
+        <li>Practically Natty</li>
+        <li>Diogo Fitness</li>
       </ul>
     </div>
   </div>
 
-  <!-- THE GAP -->
-  <section>
+  <!-- RECENT BUILDS -->
+  <section id="recent-builds">
     <div class="container">
       <div class="section-header-center section-head">
-        <div class="section-eyebrow">The Gap</div>
-        <h2 class="section-h2">Most companies don't have an AI problem. They have a leverage problem.</h2>
-        <p class="section-sub">Scattered tools, manual workflows, and data nobody acts on. The AI part is the easy fix once the leaks are mapped.</p>
+        <div class="section-eyebrow">Recent builds · December 2026</div>
+        <h2 class="section-h2">Three decisions the software makes easier</h2>
       </div>
-
       <div class="systems-grid">
         <div class="feature-card gap-card">
-          <h3>Revenue leaks they can't see</h3>
-          <p>Slow lead follow-up, missed upsells, broken attribution, no post-purchase journey, refund patterns nobody reads, churn that compounds silently, AI use cases nobody owns, and abandoned customer touchpoints.</p>
-          <p class="ship"><strong class="ship-label">I ship →</strong> A 48-hour audit with a dollar figure next to every leak, ranked by speed-to-cash.</p>
+          <h3>Which door is next?</h3>
+          <p>I built Turflane so a rep can work from a phone, even without service. A visit updates the map. A return visit goes on the schedule. Managers can follow a sale through installation.</p>
+          <p class="ship"><a href="https://www.turflane.com/">See Turflane on a phone →</a></p>
         </div>
         <div class="feature-card gap-card">
-          <h3>Operations stuck on manual mode</h3>
-          <p>Owners pasting between tools, VAs running ten checklists, ops people regenerating the same report every Monday.</p>
-          <p class="ship"><strong class="ship-label">I ship →</strong> A 5-day build that replaces one workflow end-to-end with a system the team actually uses.</p>
+          <h3>Who needs a call today?</h3>
+          <p>For a medical device team, I helped turn Salesforce exports into daily call lists. Callers record an outcome, set the next follow-up or flag a case for a supervisor.</p>
+          <p class="ship">Private project · Call management</p>
         </div>
         <div class="feature-card gap-card">
-          <h3>Data the team can't act on</h3>
-          <p>Dashboards nobody opens, exports that don't match, KPIs that change definition every quarter.</p>
-          <p class="ship"><strong class="ship-label">I ship →</strong> A single source of truth — built on tools you already own — that surfaces decisions, not noise.</p>
+          <h3>Where should a workload run?</h3>
+          <p>I built OrbitRoute to compare cloud prices with modeled orbital compute. The calculator shows the price at which the decision would change. Orbital execution is simulated.</p>
+          <p class="ship"><a href="https://www.orbitroute.ai/crossover">Try the cost comparison →</a></p>
         </div>
       </div>
     </div>
@@ -1143,7 +1150,7 @@
     <div class="container">
       <div class="section-header-center section-head">
         <div class="section-eyebrow">How We Work Together</div>
-        <h2 class="section-h2">Three tiers. No retainers without proof first.</h2>
+        <h2 class="section-h2">Project scope and pricing</h2>
         <p class="section-sub">Most engagements start with the audit; sprints are open to new clients when scope is already clear. The audit cost credits toward the sprint if you sign within 14 days.</p>
       </div>
 
@@ -1152,7 +1159,7 @@
         <!-- AUDIT -->
         <div class="offer-card">
           <h3 class="offer-name">Loophole Audit</h3>
-          <div class="offer-promise">A 48-hour diagnosis with a dollar figure on every fix.</div>
+          <div class="offer-promise">A ranked plan for one workflow, with impact estimates.</div>
           <div class="offer-price">
             <span class="amount">$497</span>
             <span class="unit">flat</span>
@@ -1163,7 +1170,7 @@
           <ul class="offer-includes">
             <li>5-lens audit: revenue leaks, workflow, data, CX, AI leverage</li>
             <li>Scorecard with 1–10 ratings and rationale</li>
-            <li>Top 5 highest-leverage fixes, ranked, with dollar-impact estimates</li>
+            <li>Top 5 highest-leverage fixes, ranked, with estimated dollar impact</li>
             <li>Recommended 5-day build sprint, scoped and priced</li>
             <li>Loom walkthrough so you actually understand the findings</li>
           </ul>
@@ -1179,12 +1186,12 @@
         </div>
 
         <!-- SPRINT -->
-        <div class="offer-card featured">
+        <div class="offer-card featured" id="sprint">
           <div class="offer-badge">Focused delivery</div>
           <h3 class="offer-name">Build Sprint</h3>
-          <div class="offer-promise">One system, built in 5 days, replacing one specific leak.</div>
+          <div class="offer-promise">One workflow, built, tested and handed over to your team.</div>
           <div class="offer-price">
-            <span class="amount">$1.5k–$3.5k</span>
+            <span class="amount">$2,500–$5,000</span>
             <span class="unit">fixed</span>
           </div>
           <div class="offer-timeline">5 business days · 1 revision included</div>
@@ -1207,11 +1214,11 @@
         </div>
 
         <!-- RETAINER -->
-        <div class="offer-card">
+        <div class="offer-card" id="retainer">
           <h3 class="offer-name">Operator Retainer</h3>
-          <div class="offer-promise">An AI operator embedded with your business, shipping every week.</div>
+          <div class="offer-promise">Ongoing software work with weekly priorities.</div>
           <div class="offer-price">
-            <span class="amount">$3k–$7.5k</span>
+            <span class="amount">$4,000–$10,000</span>
             <span class="unit">/ month</span>
           </div>
           <div class="offer-timeline">Month-to-month · 30-day notice</div>
@@ -1219,9 +1226,9 @@
           <div class="offer-includes-label">What you get</div>
           <ul class="offer-includes">
             <li>Weekly build queue you prioritize, I execute</li>
-            <li>3 tiers ($3k / $5k / $7.5k) with defined deliverable counts</li>
-            <li>1 BD response SLA on inbox, 3 BD on build kickoff</li>
-            <li>Monthly written report on shipped work + performance</li>
+            <li>Choose $4,000, $6,500 or $10,000 per month based on agreed deliverables</li>
+            <li>Replies within one business day and build kickoff within three</li>
+            <li>Monthly progress and performance report</li>
             <li>Least-privilege access to systems we agree on</li>
           </ul>
 
@@ -1237,7 +1244,7 @@
       <div class="revshare">
         <div>
           <h3>Optional: revenue share addendum</h3>
-          <p>For sprints or retainers tied to a measurable revenue outcome. 3–7% of incremental revenue above a locked baseline, capped, with audit rights. Only when reporting is clean and attribution is real. After the audit — not before.</p>
+          <p>For sprints or retainers tied to a measurable revenue outcome. 3–7% of incremental revenue above a locked baseline, capped, with audit rights. Only when reporting is clean and attribution is real. Available after a sprint by written agreement.</p>
         </div>
         <div><a href="intake/?topic=revshare" class="btn btn-secondary">Ask about it</a></div>
       </div>
@@ -1262,7 +1269,7 @@
         </div>
         <div class="stat-item">
           <div class="stat-num">5 days</div>
-          <div class="stat-label">Build sprint delivery</div>
+          <div class="stat-label">Business days per sprint</div>
         </div>
       </div>
     </div>
@@ -1272,17 +1279,17 @@
   <section id="systems">
     <div class="container">
       <div class="section-head">
-        <div class="section-eyebrow">Proof, Not Promises</div>
-        <h2 class="section-h2">Systems I've built and shipped.</h2>
-        <p class="section-sub">These are systems I've built and operated in my own portfolio. The examples cover customer acquisition, recruiting, commerce and software infrastructure. Research projects report their own results; they are not client outcome claims.</p>
+        <div class="section-eyebrow">Portfolio</div>
+        <h2 class="section-h2">Companies, products and research</h2>
+        <p class="section-sub">My role in each project, what the software does and where you can try it.</p>
       </div>
 
       <div class="systems-grid">
         <a href="https://ascentvision.org/" class="system-card" target="_blank" rel="noopener">
           <div class="system-tag-row"><span class="system-tag live">Live · Co-founder &amp; Managing Member</span></div>
           <h3>Ascent Vision</h3>
-          <p>Search visibility, websites and lead systems for service businesses. Co-founded with Grayson Sorrentino; my focus is the technology and systems behind delivery, from useful service content to inquiry routing and reporting.</p>
-          <div class="proves"><strong>The work:</strong> connect a business’s public website with a practical way to capture, follow up and measure inquiries.</div>
+          <p>I co-founded Ascent Vision with Grayson Sorrentino. We run nationwide door-to-door fiber sales teams and follow orders through installation.</p>
+          <div class="proves">Our technology team also builds websites, custom software and AI systems for businesses.</div>
           <span class="system-link">ascentvision.org →</span>
         </a>
 
@@ -1290,7 +1297,7 @@
           <div class="system-tag-row"><span class="system-tag live">Live · Founder</span></div>
           <h3>OrbitRoute</h3>
           <p>Decision-support and orchestration for orbital GPU compute, on real orbital mechanics. <strong>Live satellite tracking, modeled ground-station visibility, route scoring and cost comparison.</strong> The public platform distinguishes modeled capacity from capacity available to buy, and its comparator recommends terrestrial cloud when the modeled economics favor it.</p>
-          <div class="proves"><strong>Proves:</strong> I can architect, file IP on, and ship deep-tech infrastructure SaaS as the founding operator — and publish the number that argues against my own product.</div>
+          <div class="proves">The public calculator compares costs for a given workload. Orbital execution is simulated.</div>
           <span class="system-link">orbitroute.ai →</span>
         </a>
 
@@ -1353,7 +1360,7 @@
         <a href="https://loopholemaxing.com/" class="system-card">
           <div class="system-tag-row"><span class="system-tag live">Live · Founder</span></div>
           <h3>LoopholeMaxing Ecosystem</h3>
-          <p>The portfolio brings together <strong>public products, research projects and concepts</strong>, with their status shown on each page. The BTC forecast ledger publishes its own evolving scorecard against a naive baseline; a public demo and a proven result are different things.</p>
+          <p>The portfolio brings together <strong>public products, research projects and concepts</strong>, with their status shown on each page. The archived Bitcoin forecast ledger preserves the final comparison with a simple baseline.</p>
           <div class="proves"><strong>Proves:</strong> I design and operate full ecosystems — not isolated projects — and I instrument them so they can report their own bad news.</div>
           <span class="system-link">See all creations →</span>
         </a>
@@ -1368,13 +1375,13 @@
       <div class="section-head">
         <div class="section-eyebrow">What I Actually Build</div>
         <h2 class="section-h2">Four patterns <span class="nowrap">I ship</span> over and over.</h2>
-        <p class="section-sub">Every sprint and retainer maps to one of these. Not invented — patterns I've shipped enough times to know what works and what doesn't.</p>
+        <p class="section-sub">A project can start with one workflow and expand as your team uses it.</p>
       </div>
       <div class="patterns-grid">
         <div class="pattern-card">
           <div class="pattern-num">01</div>
           <h3>Audit → Sprint pattern</h3>
-          <p>Find the leak, scope the smallest possible fix, ship it in 5 days. Used in every audit-to-sprint conversion. The discipline is saying no to the 4 other things that need fixing.</p>
+          <p>Choose one bottleneck, agree on a test with the team and ship the smallest change that passes it.</p>
         </div>
         <div class="pattern-card">
           <div class="pattern-num">02</div>
@@ -1416,7 +1423,7 @@
         <div class="process-step">
           <div class="process-num">Step 03</div>
           <h3>Build</h3>
-          <p>5-day sprint on one system. Audit cost credits toward sprint price if you sign within 14 days. One revision included. Bug fixes for 14 days post-delivery.</p>
+          <p>Five business days on one system. Audit cost credits toward sprint price if you sign within 14 days. One revision included. Bug fixes for 14 days post-delivery.</p>
         </div>
         <div class="process-step">
           <div class="process-num">Step 04</div>
@@ -1437,10 +1444,10 @@
       <div class="about-grid">
         <img src="assets/clayton.jpg" alt="Clayton Camera" class="about-photo" loading="lazy" width="402" height="600" decoding="async">
         <div class="about-content">
-          <h3>Technical founder. Florida-based. Builds <span class="nowrap">end-to-end</span> across AI, software, <span class="nowrap">e-commerce</span>, automation, and operations.</h3>
-          <p>I'm a technical founder running multiple businesses — <strong>Co-founder &amp; Managing Member of Ascent Vision</strong> (search visibility, websites and lead systems, including the site and search program for an <a href="https://diogofit.com/online-coaching/florida/miami-metro/" target="_blank" rel="noopener">online fitness coach in South Florida</a>); <strong>Founder</strong> of <strong>OrbitRoute</strong> (orbital GPU compute decision-support and orchestration); <strong>CTO &amp; Managing Partner</strong> of an active peptide e-commerce brand; founder of <strong>KnockFiber</strong> (independent fiber-sales recruiting, with a public <a href="https://www.knockfiber.com/fiber-sales-guide" target="_blank" rel="noopener">guide to how fiber sales work</a>); and operator of the <strong>LoopholeMaxing ecosystem</strong>. That portfolio includes <strong>PeptiDex</strong> (a structured compound research library), <strong>MMS Hub</strong> (trading research), <strong>Universal Analyst Engine</strong> (archived multi-domain intelligence research; backend stopped Oct 7, 2026), <strong>BTC Intelligence Brain</strong> (a public forecast ledger measured against a naive baseline), <strong>ULTRON</strong> (a private local prototype; source by request), and <strong>Agora</strong> (a public-domain knowledge library). I write the code, design the schemas, build the dashboards, ship the integrations, file the IP, and run the operations.</p>
-          <p>I work across the full stack: <strong>AI and agents</strong> (LLM-powered systems, prompt engineering, agentic workflows, RAG, custom GPTs, AI infrastructure), <strong>e-commerce and conversion</strong> (Shopify, WooCommerce, SliceWP, Klaviyo, Resend, post-purchase, affiliate engines), <strong>automation and integration</strong> (Zapier, Make, n8n, custom webhooks, API design, ETL), <strong>data and analytics</strong> (database schemas, dashboards, attribution, real-time monitoring), <strong>trading and quant systems</strong> (signal pipelines, backtesting, broker APIs, paper-to-live infrastructure), <strong>operations and dashboards</strong> (Next.js + FastAPI control planes, command centers, founder leverage tooling), and <strong>infrastructure</strong> (Railway, Vercel, AWS, Postgres, monitoring, deployment pipelines).</p>
-          <p>I sell what I actually build. The audit framework is the same one I use on my own projects every quarter. The sprint pattern is how I ship features in my own products. The retainer is the model I'd want if I were on the buying side. The breadth matters because most businesses don't have one isolated problem — they have a stack of related ones, and someone has to be able to see the whole picture before scoping the fix.</p>
+          <h3>Software engineer and technical founder in Orlando, Florida.</h3>
+          <p>I co-founded <a href="https://ascentvision.org/">Ascent Vision</a> with Grayson Sorrentino. We manage fiber sales teams. I founded <a href="https://www.knockfiber.com/">KnockFiber</a> for independent recruiting and built <a href="https://www.turflane.com/">Turflane</a> for the field.</p>
+          <p>I also founded OrbitRoute and serve as CTO and managing partner at Practically Natty. Through Ascent Vision Technology, I worked on the site for an <a href="https://diogofit.com/online-coaching/florida/miami-metro/">online fitness coach in South Florida</a>.</p>
+          <p>When you hire me, I review the workflow with your team, write the software and walk you through the finished system. <a href="https://claytoncamera.com/work/">Explore my work</a>.</p>
           <p>Based in <strong>Florida</strong>. Available for clients globally, with strong preference for U.S. and U.S.-adjacent businesses. Submit the intake so we can confirm fit, scope and the next available start date.</p>
         </div>
       </div>
@@ -1504,8 +1511,8 @@
         <div class="receipts-grid">
           <div class="receipt-item"><strong>Founder · OrbitRoute</strong>Live orbital data, modeled routes and a public cost comparator</div>
           <div class="receipt-item"><strong>CTO &amp; Managing Partner · e-commerce brand</strong>Storefront, affiliates, rewards, promotions, money paths tested in CI</div>
-          <div class="receipt-item"><strong>Co-founder · Ascent Vision</strong>Search visibility, websites and lead systems for service businesses</div>
-          <div class="receipt-item"><a href="https://loopholemaxing.com/btc-brain/"><strong>Public forecast scorecard</strong></a>BTC Brain · current results measured against a naive baseline</div>
+          <div class="receipt-item"><strong>Co-founder · Ascent Vision</strong>Nationwide fiber sales teams and technology services</div>
+          <div class="receipt-item"><a href="https://www.turflane.com/"><strong>Turflane · Field sales CRM</strong></a>Territory assignments, offline visits and installation tracking</div>
           <div class="receipt-item"><strong>Founder · KnockFiber</strong>Independent recruiting for reps, crews, blitz teams and agencies · EN + ES</div>
           <div class="receipt-item"><strong>Structured compound research</strong>PeptiDex · searchable profiles, comparisons and linked references</div>
         </div>
@@ -1522,12 +1529,12 @@
       </div>
       <div class="faq">
         <details class="faq-item">
-          <summary>Why $497? That seems low for what's included.</summary>
-          <p>The $497 audit reviews revenue leaks, workflows, data, customer experience and AI opportunities. You get a scorecard, five ranked fixes with dollar-impact estimates, a scoped sprint recommendation and a Loom walkthrough. It covers diagnosis and recommendations; implementation is a separate sprint. It fits businesses with revenue and existing workflows, rather than pre-revenue ideas.</p>
+          <summary>What does the $497 audit cover?</summary>
+          <p>The $497 audit reviews revenue leaks, workflows, data, customer experience and AI opportunities. You get a scorecard, five ranked fixes with estimated dollar impact, a scoped sprint recommendation and a Loom walkthrough. It covers diagnosis and recommendations; implementation is a separate sprint. It fits businesses with revenue and existing workflows, rather than pre-revenue ideas.</p>
         </details>
         <details class="faq-item">
-          <summary>How is this different from an AI agency?</summary>
-          <p>Three things. One: I operate across commerce, recruiting, marketing and software infrastructure — I'm not selling a service I've never used. Two: most engagements start with a paid audit, so I'm scoping against your real data; sprints are open to new clients when scope is already clear. Three: a sprint has an agreed scope, delivery date and handoff. The aim is a useful working system your team can own.</p>
+          <summary>Can I start with a sprint or ongoing work?</summary>
+          <p>Yes. When the scope is clear, a five-business-day sprint costs $2,500–$5,000. Monthly work is $4,000, $6,500 or $10,000 depending on the agreed deliverables. I confirm scope and price before work starts.</p>
         </details>
         <details class="faq-item">
           <summary>What if I don't have a clear AI problem to solve?</summary>
@@ -1609,6 +1616,10 @@
 
 
   <script>
+    // Same-tab handoff. The email must never be part of a URL or an analytics event.
+    document.getElementById('start-audit').addEventListener('submit', function () {
+      try { sessionStorage.setItem('wwcEmail', this.querySelector('input').value); } catch (_) {}
+    });
     // Stripe Payment Link for the $497 audit. Keep this and the static
     // data-stripe-audit hrefs on both pages in sync.
     var STRIPE_AUDIT_URL = 'https://buy.stripe.com/3cI3cuaqh6rE8xy4xqdnW0b';

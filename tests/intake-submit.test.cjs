@@ -22,7 +22,7 @@ function node() {
     focus() { this.focused = true; },
   };
 }
-function harness(fetchMock) {
+function harness(fetchMock, inquiry) {
   const fields = {
     name: { value: 'Jane Customer', type: 'text', required: true },
     email: { value: 'jane@example.test', type: 'email', required: true },
@@ -60,6 +60,7 @@ function harness(fetchMock) {
   }
   const button = node();
   const form = node();
+  form.dataset = { inquiry };
   const controls = Object.values(fields).flat();
   Object.assign(form, {
     // HTMLFormElement.name is a string, so the handler must use elements.
@@ -334,4 +335,32 @@ test('feedback markup is live, and the copyable fallback is read-only', () => {
   assert.match(html, /type="url" name="website"/);
   assert.match(html, /<noscript>[\s\S]*?href="mailto:clayton.camera@icloud.com[^"]*"[\s\S]*?<\/noscript>/);
   assert.match(html, /data-stripe-audit href="https:\/\/buy.stripe.com\/3cI3cuaqh6rE8xy4xqdnW0b"/);
+});
+
+test('project inquiries cannot be mistaken for paid audits or disclose company names to analytics', async () => {
+  for (const name of ['Build Sprint', 'Operator Retainer', 'Revenue Share']) {
+    const h = harness(async () => ({ ok: true }), name);
+    await h.submit();
+    const data = JSON.parse(h.calls[0].options.body);
+    assert.ok(data.notes.startsWith('WWC PROJECT INQUIRY\n' + name.toUpperCase() + ' INQUIRY'));
+    assert.deepEqual(Object.keys(h.tracking[0][1]), ['offer']);
+    assert.equal(h.tracking[0][1].offer, name);
+  }
+});
+
+test('public rates, service schema, AI summary and inquiry paths stay in sync', () => {
+  const home = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+  const guide = fs.readFileSync(path.join(__dirname, '../llms.txt'), 'utf8');
+  const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const offers = graph.find(n => n.hasOfferCatalog).hasOfferCatalog.itemListElement;
+  assert.equal(Number(offers[0].price), 497);
+  assert.equal(offers[1].priceSpecification.minPrice, 2500);
+  assert.equal(offers[1].priceSpecification.maxPrice, 5000);
+  assert.deepEqual(offers.slice(2).map(o => o.priceSpecification.price), [4000,6500,10000]);
+  for (const p of ['$497','$2,500','$5,000','$4,000','$6,500','$10,000']) {
+    for (const text of [home, guide, html]) assert.ok(text.includes(p), p);
+  }
+  assert.doesNotMatch(home, /\?email=/);
+  assert.match(html, /url.searchParams.delete\('email'\)/);
+  assert.match(html, /closest\('#intake-email'\).*stopPropagation/);
 });
